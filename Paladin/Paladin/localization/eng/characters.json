@@ -1,0 +1,16 @@
+{
+  "PALADIN-PALADIN.aromaPrinciple": "Lore",
+  "PALADIN-PALADIN.banter.alive.endTurnPing": "Co-op hurry up end turn ping message",
+  "PALADIN-PALADIN.banter.dead.endTurnPing": "...",
+  "PALADIN-PALADIN.cardsModifierDescription": "__ cards will now appear in rewards and shops.",
+  "PALADIN-PALADIN.cardsModifierTitle": "__ Cards",
+  "PALADIN-PALADIN.description": "Character Selection\nScreen Description",
+  "PALADIN-PALADIN.eventDeathPrevention": "Co-op survival line",
+  "PALADIN-PALADIN.goldMonologue": "Line spoken when obtaining a large amount of gold",
+  "PALADIN-PALADIN.possessiveAdjective": "his/her/its",
+  "PALADIN-PALADIN.pronounObject": "him/her/it",
+  "PALADIN-PALADIN.pronounPossessive": "his/hers/its",
+  "PALADIN-PALADIN.pronounSubject": "he/she/it",
+  "PALADIN-PALADIN.title": "The Paladin",
+  "PALADIN-PALADIN.titleObject": "The Paladin"
+}

@@ -2,20 +2,25 @@ using System.Collections;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using Godot.Collections;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using Paladin.PaladinCode.Character;
 
 namespace Paladin.PaladinCode.Cards;
 
 [Pool(typeof(PaladinCardPool))]
-public class Smite() : CustomCardModel(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public class Smite() : CustomCardModel(3, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+
+
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
         get
@@ -33,13 +38,25 @@ public class Smite() : CustomCardModel(2, CardType.Attack, CardRarity.Common, Ta
 
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner != this.Owner || cardPlay.Card.Type != CardType.Attack)
+
+        if (cardPlay.Card.Owner == this.Owner && cardPlay.Card == this)
+        {
+            this.ResetCost();
             return Task.CompletedTask;
-        this.reduceCostBy(3);
+        }
+        
+        if (cardPlay.Card.Owner != this.Owner || cardPlay.Card.Type != CardType.Attack)
+        {
+            return Task.CompletedTask;
+        }
+        
+        this.ReduceCost();
         return Task.CompletedTask;
     }
 
-    private void reduceCostBy(int amount) => this.EnergyCost.AddThisTurnOrUntilPlayed(-amount);
+    private void ReduceCost() => this.EnergyCost.SetThisTurn(0);
+
+    private void ResetCost() => this.EnergyCost.SetThisTurn(3);
 
     protected override void OnUpgrade()
     {

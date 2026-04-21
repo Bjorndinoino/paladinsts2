@@ -19,7 +19,11 @@ namespace Paladin.PaladinCode.Cards;
 [Pool(typeof(PaladinCardPool))]
 public class Smite() : CustomCardModel(3, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+    protected override HashSet<CardTag> CanonicalTags
+    {
+        get => new HashSet<CardTag>() { CardTag.Shiv };
 
+    }
 
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
@@ -39,7 +43,7 @@ public class Smite() : CustomCardModel(3, CardType.Attack, CardRarity.Common, Ta
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
 
-        if (cardPlay.Card.Owner == this.Owner && cardPlay.Card == this)
+        if (cardPlay.Card.Owner == this.Owner && cardPlay.Card.Tags.Contains(CardTag.Shiv))
         {
             this.ResetCost();
             return Task.CompletedTask;

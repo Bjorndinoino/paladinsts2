@@ -33,7 +33,8 @@ public sealed class Paladin : PlaceholderCharacterModel
         ModelDb.Card<DefendIronclad>(),
         ModelDb.Card<DefendIronclad>(),
         ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<Smite>()
+        ModelDb.Card<Smite>(),
+        ModelDb.Card<AuraOfProtection>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>

@@ -2,6 +2,7 @@ using System.Collections;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using Godot.Collections;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,9 +22,11 @@ public class Smite() : CustomCardModel(3, CardType.Attack, CardRarity.Common, Ta
 {
     protected override HashSet<CardTag> CanonicalTags
     {
-        get => new HashSet<CardTag>() { CardTag.Shiv };
+        get => new HashSet<CardTag>() { (CardTag)5 + 2 };
 
     }
+    
+        
 
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
@@ -43,7 +46,7 @@ public class Smite() : CustomCardModel(3, CardType.Attack, CardRarity.Common, Ta
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
 
-        if (cardPlay.Card.Owner == this.Owner && cardPlay.Card.Tags.Contains(CardTag.Shiv))
+        if (cardPlay.Card.Owner == this.Owner && cardPlay.Card.Tags.Contains((CardTag)7))
         {
             this.ResetCost();
             return Task.CompletedTask;

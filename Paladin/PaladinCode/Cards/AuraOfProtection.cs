@@ -10,25 +10,27 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Paladin.PaladinCode.Character;
+using Paladin.PaladinCode.Powers;
 
 namespace Paladin.PaladinCode.Cards;
 
 [Pool(typeof(PaladinCardPool))]
-public class Smiter() : CustomCardModel(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class AuraOfProtection() : CustomCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.AllAllies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
         get
         {
-            return (IEnumerable<DynamicVar>)new List<DynamicVar>(new[] { new DamageVar(16M, ValueProp.Move) });
+            return (IEnumerable<DynamicVar>)new List<DynamicVar>(new[] { new PowerVar<AuraOfProtectionPower>(8M)});
         }
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        Smiter smite = this;
-        ArgumentNullException.ThrowIfNull((object) cardPlay.Target, "cardPlay.Target");
-        AttackCommand attackCommand = await DamageCmd.Attack(smite.DynamicVars.Damage.BaseValue).FromCard((CardModel) smite).Targeting(cardPlay.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        AuraOfProtection aura = this;
+        await CreatureCmd.TriggerAnim(aura.Owner.Creature, "Cast", aura.Owner.Character.CastAnimDelay);
+        await PowerCmd.Apply<AuraOfProtectionPower>(aura.Owner.Creature,
+            aura.DynamicVars["AuraOfProtectionPower"].BaseValue, aura.Owner.Creature, (CardModel)aura);
     }
 
     protected override void OnUpgrade()

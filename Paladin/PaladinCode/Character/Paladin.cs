@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using Paladin.PaladinCode.Cards;
+using Paladin.PaladinCode.Relics;
 
 namespace Paladin.PaladinCode.Character;
 
@@ -39,7 +40,7 @@ public sealed class Paladin : PlaceholderCharacterModel
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<HolySymbol>()
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<PaladinCardPool>();

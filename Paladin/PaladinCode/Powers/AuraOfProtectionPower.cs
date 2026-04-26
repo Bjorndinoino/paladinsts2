@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Paladin.PaladinCode.Powers;
@@ -19,6 +18,8 @@ public class AuraOfProtectionPower : CustomPowerModel
     {
         AuraOfProtectionPower aura = this;
             aura.Flash();
+            if (player != aura.Owner.Player)
+                return;
             Decimal num = await CreatureCmd.GainBlock(aura.Owner, (Decimal) aura.Amount, ValueProp.Unpowered, (CardPlay) null);
     }
 

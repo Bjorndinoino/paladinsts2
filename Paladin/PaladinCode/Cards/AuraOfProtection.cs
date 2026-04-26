@@ -5,6 +5,7 @@ using Godot.Collections;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -15,7 +16,7 @@ using Paladin.PaladinCode.Powers;
 namespace Paladin.PaladinCode.Cards;
 
 [Pool(typeof(PaladinCardPool))]
-public class AuraOfProtection() : CustomCardModel(0, CardType.Skill, CardRarity.Basic, TargetType.AllAllies)
+public class AuraOfProtection() : CustomCardModel(0, CardType.Power, CardRarity.Basic, TargetType.AllAllies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars
     {
@@ -29,8 +30,14 @@ public class AuraOfProtection() : CustomCardModel(0, CardType.Skill, CardRarity.
     {
         AuraOfProtection aura = this;
         await CreatureCmd.TriggerAnim(aura.Owner.Creature, "Cast", aura.Owner.Character.CastAnimDelay);
-        await PowerCmd.Apply<AuraOfProtectionPower>(aura.Owner.Creature,
-            aura.DynamicVars["AuraOfProtectionPower"].BaseValue, aura.Owner.Creature, (CardModel)aura);
+        foreach (Creature creature in aura.CombatState.GetTeammatesOf(aura.Owner.Creature)
+                     .Where<Creature>((Func<Creature, bool>)(c => c != null && c.IsAlive && c.IsPlayer)))
+        { 
+            await PowerCmd.Apply<AuraOfProtectionPower>(choiceContext, creature,
+                aura.DynamicVars["AuraOfProtectionPower"].BaseValue,
+                aura.Owner.Creature,
+                (CardModel)aura);
+        }
     }
 
     protected override void OnUpgrade()
